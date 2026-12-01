@@ -33,6 +33,8 @@ def main() -> int:
     text = LINE.strip()
     if not text:
         raise ValueError("the line is empty")
+    if "\n" in text or "\r" in text:
+        raise ValueError("the line must be a single line, not several")
     if len(text) > MAX_CHARS:
         raise ValueError(
             f"the line is {len(text)} characters, over the {MAX_CHARS} limit"
